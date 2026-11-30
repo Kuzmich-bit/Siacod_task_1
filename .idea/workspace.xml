@@ -4,8 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="26297240-3cca-441d-a089-69de89340366" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/src/4_task/inventory.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/4_task/inventory.py" afterDir="false" />
+    <list default="true" id="26297240-3cca-441d-a089-69de89340366" name="Changes" comment="My inventory and etalon">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/4_task/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/4_task/benchmark.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/4_task/commands.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/4_task/commands.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/4_task/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/4_task/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/4_task/test_inventory.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/4_task/test_inventory.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -61,6 +65,7 @@
     "Python.shop.executor": "Run",
     "Python.test.executor": "Run",
     "Python.test_files.executor": "Run",
+    "Python.test_inventory.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -297,11 +302,18 @@
       <option name="project" value="LOCAL" />
       <updated>1795862173943</updated>
     </task>
-    <option name="localTasksCounter" value="27" />
+    <task id="LOCAL-00027" summary="My inventory and etalon">
+      <option name="closed" value="true" />
+      <created>1796017431794</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1796017431794</updated>
+    </task>
+    <option name="localTasksCounter" value="28" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="test push and start code" />
     <MESSAGE value="2 test" />
     <MESSAGE value="3 test commit" />
     <MESSAGE value="Всё в один файл" />
@@ -326,6 +338,7 @@
     <MESSAGE value="Эталон и бейчмаркинг" />
     <MESSAGE value="добавил тесты" />
     <MESSAGE value="Свой класс hashtable.py" />
-    <option name="LAST_COMMIT_MESSAGE" value="Свой класс hashtable.py" />
+    <MESSAGE value="My inventory and etalon" />
+    <option name="LAST_COMMIT_MESSAGE" value="My inventory and etalon" />
   </component>
 </project>

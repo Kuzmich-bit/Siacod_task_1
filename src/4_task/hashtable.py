@@ -8,11 +8,12 @@ class Node:
 class HashTable:
     MAX_LOAD = 0.75
 
-    def __init__(self, hash_func, eq_func, capacity=8):
+    def __init__(self, hash_func, eq_func, capacity=8, verbose=True):
         self.hash = hash_func
-        self.eq = eq_func
+        self._eq = eq_func
         self.buckets = [None] * capacity
         self.size = 0
+        self.verbose = verbose
 
     def __len__(self):
         return self.size
@@ -23,7 +24,7 @@ class HashTable:
     def find(self, key):
         node = self.buckets[self._index(key)]
         while node is not None:
-            if self.eq(node.key, key):
+            if self._eq(node.key, key):
                 return node.value
             node = node.next
         return None
@@ -32,11 +33,11 @@ class HashTable:
         i = self._index(key)
         node = self.buckets[i]
         while node is not None:
-            if self.eq(node.key, key):
-                node.value = value          # замена
+            if self._eq(node.key, key):
+                node.value = value
                 return False
             node = node.next
-        self.buckets[i] = Node(key, value, self.buckets[i])  # вставка в голову
+        self.buckets[i] = Node(key, value, self.buckets[i])
         self.size += 1
         if self.size / len(self.buckets) > self.MAX_LOAD:
             self._resize(len(self.buckets) * 2)
@@ -46,7 +47,7 @@ class HashTable:
         i = self._index(key)
         prev, node = None, self.buckets[i]
         while node is not None:
-            if self.eq(node.key, key):
+            if self._eq(node.key, key):
                 if prev is None:
                     self.buckets[i] = node.next
                 else:
@@ -72,7 +73,8 @@ class HashTable:
                 node.next = self.buckets[j]
                 self.buckets[j] = node
                 node = nxt
-        print(f"[таблица] расширение: ёмкость {len(old)} -> {new_cap}")
+        if self.verbose:
+            print(f"[таблица] расширение: ёмкость {len(old)} -> {new_cap}")
 
 
 def string_hash(s):

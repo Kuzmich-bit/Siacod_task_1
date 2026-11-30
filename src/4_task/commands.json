@@ -1,0 +1,9 @@
+[
+  {"op": "receive", "id": "sword", "qty": 5},
+  {"op": "receive", "id": "potion", "qty": 10},
+  {"op": "spend",   "id": "potion", "qty": 15},
+  {"op": "spend",   "id": "potion", "qty": 10},
+  {"op": "get",     "id": "potion"},
+  {"op": "receive", "id": "potion", "qty": 3},
+  {"op": "list"}
+]
