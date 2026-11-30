@@ -5,14 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="26297240-3cca-441d-a089-69de89340366" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/4_task/benchmark.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/4_task/commands.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/4_task/hashtable.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/4_task/inventory.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/4_task/test_inventory.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/3_task/ReusingBuffersDuringRendering.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/3_task/ReusingBuffersDuringRendering.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/3_task/test.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/3_task/test.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/4_task/inventory.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/4_task/inventory.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,6 +53,7 @@
     "Python.binary_heap.executor": "Run",
     "Python.generator_text.executor": "Run",
     "Python.hashtable.executor": "Run",
+    "Python.inventory.executor": "Run",
     "Python.main.executor": "Run",
     "Python.plot.executor": "Run",
     "Python.plot_by.executor": "Run",
@@ -295,7 +289,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795608893080</updated>
     </task>
-    <option name="localTasksCounter" value="26" />
+    <task id="LOCAL-00026" summary="Свой класс hashtable.py">
+      <option name="closed" value="true" />
+      <created>1795862173943</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1795862173943</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -323,6 +325,7 @@
     <MESSAGE value="Рапределение буферов" />
     <MESSAGE value="Эталон и бейчмаркинг" />
     <MESSAGE value="добавил тесты" />
-    <option name="LAST_COMMIT_MESSAGE" value="добавил тесты" />
+    <MESSAGE value="Свой класс hashtable.py" />
+    <option name="LAST_COMMIT_MESSAGE" value="Свой класс hashtable.py" />
   </component>
 </project>
