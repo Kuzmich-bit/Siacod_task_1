@@ -5,11 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="26297240-3cca-441d-a089-69de89340366" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/5_task/UI.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/5_task/graph_algorithms.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/5_task/main.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/5_task/my_collections.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/5_task/domain.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/5_task/graph_algorithms.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/5_task/graph_algorithms.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -319,11 +317,18 @@
       <option name="project" value="LOCAL" />
       <updated>1796028976525</updated>
     </task>
-    <option name="localTasksCounter" value="29" />
+    <task id="LOCAL-00029" summary="Класс для хеш-таблицы взял из 4 такс с небольшим изменением">
+      <option name="closed" value="true" />
+      <created>1797141589196</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1797141589196</updated>
+    </task>
+    <option name="localTasksCounter" value="30" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="3 test commit" />
     <MESSAGE value="Всё в один файл" />
     <MESSAGE value="f" />
     <MESSAGE value="Исправлена ошибка в бинарном знак перепутал &gt;.&#10;Hash метод добавлен." />
@@ -348,6 +353,7 @@
     <MESSAGE value="Свой класс hashtable.py" />
     <MESSAGE value="My inventory and etalon" />
     <MESSAGE value="End" />
-    <option name="LAST_COMMIT_MESSAGE" value="End" />
+    <MESSAGE value="Класс для хеш-таблицы взял из 4 такс с небольшим изменением" />
+    <option name="LAST_COMMIT_MESSAGE" value="Класс для хеш-таблицы взял из 4 такс с небольшим изменением" />
   </component>
 </project>
