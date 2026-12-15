@@ -4,10 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="26297240-3cca-441d-a089-69de89340366" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/5_task/domain.py" afterDir="false" />
+    <list default="true" id="26297240-3cca-441d-a089-69de89340366" name="Changes" comment="класс для работы с работой">
+      <change afterPath="$PROJECT_DIR$/src/5_task/scheduling.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/5_task/graph_algorithms.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/5_task/graph_algorithms.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -325,12 +324,26 @@
       <option name="project" value="LOCAL" />
       <updated>1797141589196</updated>
     </task>
-    <option name="localTasksCounter" value="30" />
+    <task id="LOCAL-00030" summary="класс с графами">
+      <option name="closed" value="true" />
+      <created>1797229058026</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1797229058026</updated>
+    </task>
+    <task id="LOCAL-00031" summary="класс для работы с работой">
+      <option name="closed" value="true" />
+      <created>1797267273322</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1797267273322</updated>
+    </task>
+    <option name="localTasksCounter" value="32" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Всё в один файл" />
-    <MESSAGE value="f" />
     <MESSAGE value="Исправлена ошибка в бинарном знак перепутал &gt;.&#10;Hash метод добавлен." />
     <MESSAGE value="Добавлены тесты и вывод строкой" />
     <MESSAGE value="Добавил тесты на производительность" />
@@ -354,6 +367,8 @@
     <MESSAGE value="My inventory and etalon" />
     <MESSAGE value="End" />
     <MESSAGE value="Класс для хеш-таблицы взял из 4 такс с небольшим изменением" />
-    <option name="LAST_COMMIT_MESSAGE" value="Класс для хеш-таблицы взял из 4 такс с небольшим изменением" />
+    <MESSAGE value="класс с графами" />
+    <MESSAGE value="класс для работы с работой" />
+    <option name="LAST_COMMIT_MESSAGE" value="класс для работы с работой" />
   </component>
 </project>
