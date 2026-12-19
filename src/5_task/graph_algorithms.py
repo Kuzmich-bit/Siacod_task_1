@@ -1,3 +1,5 @@
+from turtle import color
+
 from my_collections import HashTable
 
 
@@ -81,27 +83,27 @@ WHITE, GRAY, BLACK = 0, 1, 2
 
 class DfsCycleFinder:
     def find_cycle(self, graph):
-        color = HashTable()
+        self.color = HashTable()
+        self.path = []
         for v in graph.vertices():
-            color[v] = WHITE
+            self.color[v] = WHITE
 
-        for root in graph.vertices():
-            if color[root] != WHITE:
-                continue
-            color[root] = GRAY
-            path = [root]
-            iterators = [iter(graph.successors(root))]
+        for v in graph.vertices():
+            if self.color[v] == WHITE:
+                cicle = self.visit(graph, v)
+                if cicle is not None:
+                    return cicle
 
-            while path:
-                for w in iterators[-1]:
-                    if color[w] == GRAY:
-                        return path[path.index(w):]
-                    if color[w] == WHITE:
-                        color[w] = GRAY
-                        path.append(w)
-                        iterators.append(iter(graph.successors(w)))
-                        break
-                else:
-                    color[path.pop()] = BLACK
-                    iterators.pop()
-        return None
+    def visit(self, graph, v):
+        self.color[v] = GRAY
+        self.path.append(v)
+
+        for w in graph.successors(v):
+            if self.color[w] == GRAY:
+                return self.path[self.path.index(w):]
+            if color[w] == WHITE:
+                cicle = self.visit(graph, w)
+                if cicle is not None:
+                    return cicle
+        self.color[v] = BLACK
+        self.path.pop()
