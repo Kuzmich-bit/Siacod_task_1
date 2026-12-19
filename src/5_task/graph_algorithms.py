@@ -1,90 +1,57 @@
-from dataclasses import dataclass
-from typing import Protocol
-
 from my_collections import HashTable
-
-
-class IGraph(Protocol):
-    def vertices(self) -> list: ...
-    def successors(self, v) -> list: ...
-    def predecessors(self, v) -> list: ...
 
 
 class DirectedGraph:
     def __init__(self):
-        self._succ = HashTable()
-        self._pred = HashTable()
-        self._order = []
-
-    def __len__(self):
-        return len(self._order)
-
-    def __contains__(self, v):
-        return v in self._succ
+        self.next = HashTable()
+        self.pred = HashTable()
+        self.count = []
 
     def add_vertex(self, v):
-        if v in self._succ:
-            return False
-        self._succ[v] = []
-        self._pred[v] = []
-        self._order.append(v)
-        return True
+        if v not in self.next:
+            self.next[v] = []
+            self.pred[v] = []
+            self.count.append(v)
 
     def add_edge(self, u, v):
         self.add_vertex(u)
         self.add_vertex(v)
-        if v in self._succ[u]:
-            return False
-        self._succ[u].append(v)
-        self._pred[v].append(u)
-        return True
+        if not v in self.next[u]:
+            self.next[u].append(v)
+            self.pred[v].append(u)
 
     def has_edge(self, u, v):
-        return u in self._succ and v in self._succ[u]
+        return u in self.next and v in self.next[u]
 
     def remove_edge(self, u, v):
-        if not self.has_edge(u, v):
-            return False
-        self._succ[u].remove(v)
-        self._pred[v].remove(u)
-        return True
+        if self.has_edge(u, v):
+            self.next[u].remove(v)
+            self.pred[v].remove(u)
 
     def remove_vertex(self, v):
-        if v not in self._succ:
-            return False
-        for w in list(self._succ[v]):
-            self.remove_edge(v, w)
-        for u in list(self._pred[v]):
-            self.remove_edge(u, v)
-        del self._succ[v]
-        del self._pred[v]
-        self._order.remove(v)
-        return True
+        if v in self.next:
+            for w in self.next[v]:
+                self.remove_edge(v, w)
+            for u in self.pred[v]:
+                self.remove_edge(u, v)
+            self.next.remove(v)
+            self.pred.remove(v)
+            self.count.remove(v)
 
     def vertices(self):
-        return list(self._order)
+        return list(self.count)
 
     def successors(self, v):
-        return list(self._succ[v])
+        return list(self.next[v])
 
     def predecessors(self, v):
-        return list(self._pred[v])
-
-    def edges(self):
-        for u in self._order:
-            for v in self._succ[u]:
-                yield u, v
+        return list(self.pred[v])
 
 
-@dataclass
 class TopoResult:
     order: list
     layers: list
     is_dag: bool
-
-
-class ITopologicalSorter(Protocol):
-    def sort(self, graph: IGraph) -> TopoResult: ...
 
 
 class KahnSorter:
