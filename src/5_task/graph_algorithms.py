@@ -51,9 +51,10 @@ class DirectedGraph:
 
 
 class TopoResult:
-    order: list
-    layers: list
-    is_dag: bool
+    def __init__(self, order, layers, is_dag):
+        self.order = order
+        self.layers = layers
+        self.is_dag = is_dag
 
 
 class KahnSorter:
