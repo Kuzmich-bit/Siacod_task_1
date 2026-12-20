@@ -21,12 +21,11 @@ class TaskTiming:
         return self.slack == 0
 
 
-@dataclass
 class Segment:
-    start: float
-    end: float
-    tasks: list
-
+    def __init__(self, start, end, tasks):
+        self.start = start
+        self.end = end
+        self.tasks = tasks
 
 @dataclass
 class ScheduleResult:
