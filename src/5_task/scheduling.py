@@ -1,24 +1,16 @@
-from dataclasses import dataclass
-
 from my_collections import HashTable
 from graph_algorithms import KahnSorter, DfsCycleFinder
 from domain import build_graph
 
 
-@dataclass
 class TaskTiming:
-    es: float
-    ef: float
-    ls: float
-    lf: float
-
-    @property
-    def slack(self):
-        return round(self.ls - self.es, 9)
-
-    @property
-    def critical(self):
-        return self.slack == 0
+    def __init__(self, es, ef, ls, lf):
+        self.es = es
+        self.ef = ef
+        self.ls = ls
+        self.lf = lf
+        self.slack = round(ls - es, 9)
+        self.critical = self.slack == 0
 
 
 class Segment:
@@ -27,61 +19,91 @@ class Segment:
         self.end = end
         self.tasks = tasks
 
-@dataclass
+
 class ScheduleResult:
-    order: list
-    layers: list
-    timing: HashTable
-    duration: float
-    critical_path: list
-    critical_tasks: list
-    critical_edges: list
-    segments: list
-    peak: int
+    def __init__(self, order, layers, timing, duration, critical_path,
+                 critical_tasks, critical_edges, segments, peak):
+        self.order = order
+        self.layers = layers
+        self.timing = timing
+        self.duration = duration
+        self.critical_path = critical_path
+        self.critical_tasks = critical_tasks
+        self.critical_edges = critical_edges
+        self.segments = segments
+        self.peak = peak
 
 
-@dataclass
 class ScheduleOutcome:
-    schedule: ScheduleResult = None
-    cycle: list = None
-
-    @property
-    def is_valid(self):
-        return self.cycle is None
+    def __init__(self, schedule=None, cycle=None):
+        self.schedule = schedule
+        self.cycle = cycle
+        self.is_valid = cycle is None
 
 
 class CpmCalculator:
     def calculate(self, graph, durations, order):
-        es, ef = HashTable(), HashTable()
+        es = HashTable()
+        ef = HashTable()
         for v in order:
-            es[v] = max((ef[u] for u in graph.predecessors(v)), default=0)
-            ef[v] = round(es[v] + durations[v], 9)
+            start = 0
+            for u in graph.predecessors(v):
+                if ef[u] > start:
+                    start = ef[u]
+            es[v] = start
+            ef[v] = round(start + durations[v], 9)
 
-        total = max((ef[v] for v in order), default=0)
+        total = 0
+        for v in order:
+            if ef[v] > total:
+                total = ef[v]
 
-        ls, lf = HashTable(), HashTable()
+        ls = HashTable()
+        lf = HashTable()
         for v in reversed(order):
-            lf[v] = min((ls[w] for w in graph.successors(v)), default=total)
-            ls[v] = round(lf[v] - durations[v], 9)
+            finish = total
+            for w in graph.successors(v):
+                if ls[w] < finish:
+                    finish = ls[w]
+            lf[v] = finish
+            ls[v] = round(finish - durations[v], 9)
 
         timing = HashTable()
         for v in order:
             timing[v] = TaskTiming(es[v], ef[v], ls[v], lf[v])
         return timing, total
 
-    def critical_tasks(self, graph, timing, order):
-        return [v for v in order if timing[v].critical]
+    def critical_tasks(self, timing, order):
+        result = []
+        for v in order:
+            if timing[v].critical:
+                result.append(v)
+        return result
 
     def critical_edges(self, graph, timing, critical):
-        return [(u, v) for u in critical for v in graph.successors(u)
-                if timing[v].critical and timing[u].ef == timing[v].es]
+        result = []
+        for u in critical:
+            for v in graph.successors(u):
+                if timing[v].critical and timing[u].ef == timing[v].es:
+                    result.append((u, v))
+        return result
 
     def critical_path(self, timing, critical, edges):
-        current = next((v for v in critical if timing[v].es == 0), None)
+        current = None
+        for v in critical:
+            if timing[v].es == 0:
+                current = v
+                break
+
         path = []
         while current is not None:
             path.append(current)
-            current = next((b for a, b in edges if a == current), None)
+            following = None
+            for a, b in edges:
+                if a == current:
+                    following = b
+                    break
+            current = following
         return path
 
 
@@ -92,13 +114,15 @@ class ParallelismAnalyzer:
             if timing[v].ef > timing[v].es:
                 events.append((timing[v].es, 1, v))
                 events.append((timing[v].ef, 0, v))
-        events.sort(key=lambda e: (e[0], e[1]))
+        events.sort()
 
-        segments, active, prev = [], [], None
+        segments = []
+        active = []
+        prev = 0
         for time, is_start, v in events:
-            if active and time > prev:
+            if len(active) > 0 and time > prev:
                 segments.append(Segment(prev, time, list(active)))
-            if is_start:
+            if is_start == 1:
                 active.append(v)
             else:
                 active.remove(v)
@@ -107,29 +131,33 @@ class ParallelismAnalyzer:
 
 
 class SchedulingService:
-    def __init__(self, sorter=None, cycle_finder=None, cpm=None, analyzer=None):
-        self._sorter = sorter or KahnSorter()
-        self._cycle_finder = cycle_finder or DfsCycleFinder()
-        self._cpm = cpm or CpmCalculator()
-        self._analyzer = analyzer or ParallelismAnalyzer()
+    def __init__(self):
+        self.sorter = KahnSorter()
+        self.cycle_finder = DfsCycleFinder()
+        self.cpm = CpmCalculator()
+        self.analyzer = ParallelismAnalyzer()
 
     def calculate(self, plan):
         graph = build_graph(plan)
-        topo = self._sorter.sort(graph)
+        topo = self.sorter.sort(graph)
         if not topo.is_dag:
-            return ScheduleOutcome(cycle=self._cycle_finder.find_cycle(graph))
+            return ScheduleOutcome(cycle=self.cycle_finder.find_cycle(graph))
 
         durations = HashTable()
         for task in plan.tasks():
             durations[task.id] = task.duration
 
-        timing, total = self._cpm.calculate(graph, durations, topo.order)
-        critical = self._cpm.critical_tasks(graph, timing, topo.order)
-        edges = self._cpm.critical_edges(graph, timing, critical)
-        path = self._cpm.critical_path(timing, critical, edges)
-        segments = self._analyzer.analyze(timing, topo.order)
-        peak = max((len(s.tasks) for s in segments), default=0)
+        timing, total = self.cpm.calculate(graph, durations, topo.order)
+        critical = self.cpm.critical_tasks(timing, topo.order)
+        edges = self.cpm.critical_edges(graph, timing, critical)
+        path = self.cpm.critical_path(timing, critical, edges)
+        segments = self.analyzer.analyze(timing, topo.order)
 
-        return ScheduleOutcome(ScheduleResult(
-            topo.order, topo.layers, timing, total,
-            path, critical, edges, segments, peak))
+        peak = 0
+        for s in segments:
+            if len(s.tasks) > peak:
+                peak = len(s.tasks)
+
+        schedule = ScheduleResult(topo.order, topo.layers, timing, total,
+                                  path, critical, edges, segments, peak)
+        return ScheduleOutcome(schedule)
